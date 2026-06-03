@@ -1,0 +1,15 @@
+<div id="<%= dom_id todo %>">
+  <p>
+    <strong>Description:</strong>
+    <%= todo.description %>
+  </p>
+
+  <p>
+    <strong>Category:</strong>
+    <%= todo.category %>
+  </p>
+
+  <%= button_to toggle_priority_todo_path(todo), method: :patch do %>
+    <%= todo.high_priority ? "★" : "☆" %>
+  <% end %>
+</div>

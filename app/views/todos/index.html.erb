@@ -1,0 +1,28 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Todos" %>
+
+<h1>Todos</h1>
+
+<nav id="category-filter">
+  <strong>Filter by category:</strong>
+  <%= link_to "All", todos_path %>
+  <% Todo::CATEGORIES.each do |category| %>
+    <%= link_to category.capitalize, todos_path(category: category) %>
+  <% end %>
+</nav>
+
+<div id="todos">
+  <% if @todos.any? %>
+    <% @todos.each do |todo| %>
+      <%= render todo %>
+      <p>
+        <%= link_to "Show this todo", todo %>
+      </p>
+    <% end %>
+  <% else %>
+    <p>No todos</p>
+  <% end %>
+</div>
+
+<%= link_to "New todo", new_todo_path %>
